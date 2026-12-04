@@ -1,0 +1,238 @@
+{
+  "version": 1,
+  "language": "de",
+  "understanding": {
+    "summary": "Das Team pflegt die Vorträge des Fachtags mit Titel, Referent oder Referentin, Raum, Beginn und Ende. Zu jedem Vortrag zeigen die Teilnehmenden per QR-Code eine Seite ohne Anmeldung: oben der Titel, dann 1 bis 5 Sterne, die Länge (zu kurz, genau richtig, zu lang) und optional ein Kommentar oder eine Frage, auf einem Bildschirm mit großen Knöpfen. Wer eine Frage stellt, kann ankreuzen, dass sie öffentlich auf der Leinwand gezeigt werden darf. Für die Moderation gibt es eine Beamer-Seite je Raum mit Sterndurchschnitt, Anzahl der Bewertungen und den freigegebenen Fragen (neueste oben), die sich alle 15 Sekunden aktualisiert. Feedback bleibt anonym, die Auswertung für die Referentinnen und Referenten liest das Team intern aus der Feedback-Liste.",
+    "outside_users": [
+      {
+        "who": "Teilnehmende des Fachtags",
+        "does": "scannen den QR-Code eines Vortrags und geben anonym Sterne, Länge und optional Kommentar oder Frage ab"
+      }
+    ],
+    "roles": [
+      "Organisationsteam (pflegt Vorträge, wertet Feedback aus)",
+      "Moderation im Raum (schaut auf den Beamer)"
+    ],
+    "main_tasks": [
+      "Vorträge pflegen",
+      "Feedback der Teilnehmenden per QR-Code einsammeln",
+      "Live-Ansicht für den Beamer bereitstellen",
+      "Auswertung für Referentinnen und Referenten nach der Veranstaltung"
+    ],
+    "platform_roles": [
+      {
+        "persona": "Organisationsteam (pflegt Vorträge, wertet Feedback aus)",
+        "role": "datenverarbeitung",
+        "apps": [
+          "vortraege",
+          "feedback"
+        ]
+      },
+      {
+        "persona": "Moderation im Raum (schaut auf den Beamer)",
+        "role": "minimal",
+        "apps": [
+          "vortraege",
+          "feedback"
+        ]
+      }
+    ],
+    "wish_kind": "plain",
+    "wish_signals": []
+  },
+  "flows": [],
+  "public_pages": [
+    {
+      "slug": "vortrag-bewerten",
+      "purpose": "Teilnehmende scannen den QR-Code auf der letzten Folie und sehen oben den Titel des Vortrags. Auf einem Bildschirm mit großen Knöpfen vergeben sie ohne Anmeldung 1 bis 5 Sterne, beantworten die Frage zur Länge (zu kurz, genau richtig, zu lang) und schreiben optional einen Kommentar oder eine Frage. Bei einer Frage können sie ankreuzen, dass sie öffentlich auf der Leinwand gezeigt werden darf. Das Feedback bleibt anonym.",
+      "designed": true,
+      "publish": true,
+      "lists": [
+        {
+          "entity": "vortraege",
+          "columns": [
+            "titel",
+            "referent_vorname",
+            "referent_nachname",
+            "raum",
+            "beginn"
+          ],
+          "filter": null,
+          "max_records": null
+        }
+      ],
+      "creates": [
+        {
+          "entity": "feedback",
+          "fields": {
+            "vortrag": "picked",
+            "sterne": "user",
+            "laenge": "user",
+            "kommentar": "user",
+            "oeffentlich": "user"
+          },
+          "fixed": {},
+          "multiple": false,
+          "show_when": [
+            {
+              "field": "oeffentlich",
+              "when": "kommentar",
+              "values": [],
+              "op": "filled",
+              "unheld": ""
+            }
+          ],
+          "previews": [],
+          "derived": []
+        }
+      ],
+      "visitor_fields": [],
+      "page_sets": [],
+      "record_key": {},
+      "editable": {},
+      "edit_own": false,
+      "link_param": {
+        "name": "vortrag",
+        "entity": "vortraege",
+        "label_field": "titel"
+      },
+      "door_per_record": {
+        "entity": "vortraege",
+        "param": "tor",
+        "link_param": "vortrag",
+        "refs": {
+          "feedback": "vortrag"
+        }
+      },
+      "vote": null,
+      "entry": {
+        "entity": "feedback",
+        "fields": [
+          {
+            "key": "sterne",
+            "required": true
+          },
+          {
+            "key": "laenge",
+            "required": false
+          },
+          {
+            "key": "kommentar",
+            "required": false
+          },
+          {
+            "key": "oeffentlich",
+            "required": false,
+            "when": {
+              "field": "kommentar",
+              "values": [],
+              "op": "filled"
+            }
+          }
+        ],
+        "linkRef": {
+          "field": "vortrag",
+          "preset": true
+        },
+        "shownRef": null,
+        "subject": null,
+        "keyField": null,
+        "deviceFields": [],
+        "entries": null,
+        "reads": {},
+        "unheld": [],
+        "systemFields": [],
+        "multiRef": null,
+        "parent": null,
+        "children": null,
+        "previews": [],
+        "overview": null,
+        "choices": []
+      },
+      "brief": "# Public page `vortrag-bewerten`\nTeilnehmende scannen den QR-Code auf der letzten Folie und sehen oben den Titel des Vortrags. Auf einem Bildschirm mit großen Knöpfen vergeben sie ohne Anmeldung 1 bis 5 Sterne, beantworten die Frage zur Länge (zu kurz, genau richtig, zu lang) und schreiben optional einen Kommentar oder eine Frage. Bei einer Frage können sie ankreuzen, dass sie öffentlich auf der Leinwand gezeigt werden darf. Das Feedback bleibt anonym.\n\n## Lists (declare exactly these in the surface)\n- `vortraege`: columns `titel`, `referent_vorname`, `referent_nachname`, `raum`, `beginn`\n\n## Creates (declare exactly these in the surface)\n- `feedback`: visitor fields `vortrag`, `sterne`, `laenge`, `kommentar`, `oeffentlich`\n\n## A pair of doors per linked record (door_per_record, EF-51)\n- Every `vortraege` record has its OWN read door and write door; the link the owner hands out is `#/public/vortrag-bewerten?vortrag=<id>&tor=<read>.<write>`, and the client swaps the doors in by itself (`loadPublicPagesConfig('vortrag-bewerten')` reads the address). Declare `\"door_per_record\": true` next to `link_param` in the surface. Nothing else changes in how you read and write.\n- The read door answers ONLY this record's children (`feedback`) and the linked `vortraege` record itself — a client-side narrowing by the reference is harmless but not needed.\n- The write door PRESETS the reference to the `vortraege` on every create: never put that field into a form, `values` or `link` (the platform answers 400 for a client that sends it); the layer drops it from the payload.\n- A link whose doors are gone (closed and renewed, deleted) answers 404: say „Dieser Link ist nicht mehr gültig. Bitte den aktuellen Link oder QR-Code verwenden.“ — never the empty state. When the `vortraege` is closed, the write door is off: the page shows the result view (your status check) and sends nothing.\n- The doors' ids live in the link alone (`tor=`): never a field, never text on the page.\n\n## Link parameter (declare exactly this in the surface)\n- `link_param: { name: 'vortrag', entity: 'vortraege', label_field: 'titel' }` — the page opens as `#/public/vortrag-bewerten?vortrag=<id>` and reads THAT `vortraege` record from its list endpoint; without the parameter it shows a short notice (never a list to pick from — the owner hands out one link per record).\n\n## Availability — mechanical, write nothing for it\nA picker (`useRecordSearch`) never offers a record another record already takes (a booked slot) — the layer leaves it out. To SHOW booked periods, call `useOccupancy(port, '<entity>')` and hand `blocked` to AvailabilityRangePicker; the integration gives the page exactly that read (dates or the reference, never who booked). Never declare a list of bookings with names or contacts to work availability out yourself.\n\nPublish: never from here — every page starts as a draft; the owner publishes it under Verwaltung → Öffentliche Seiten after the build (the plan wishes it published)\n"
+    }
+  ],
+  "tools": [],
+  "covered_by_platform": [
+    {
+      "wish": "Die Vorträge pflegen wir im System mit Titel, Referent, Raum, Beginn und Ende",
+      "feature": "record_form"
+    },
+    {
+      "wish": "Die Referentinnen bekommen intern eine Auswertung (Anzahl je Sterne, je Vortrag)",
+      "feature": "distribution_view"
+    },
+    {
+      "wish": "Feedback und Vorträge als Liste durchsuchen und sortieren",
+      "feature": "search_filter"
+    }
+  ],
+  "ownership": {},
+  "dashboard": {
+    "focus": [
+      "Vorträge nach Beginn und Raum im Überblick",
+      "Feedback je Vortrag: Anzahl und Sterne",
+      "Freigegebene Fragen der Teilnehmenden, neueste oben",
+      "Beamer-Seite je Raum mit Durchschnitt der Sterne, Anzahl der Bewertungen und freigegebenen Fragen, Aktualisierung alle 15 Sekunden"
+    ],
+    "hints": [
+      "Der Beamer liest die Daten direkt und braucht kein Werkzeug",
+      "Kaffeepause: viele gleichzeitige Eingaben, deshalb keine Werkzeuge pro Feedback"
+    ],
+    "views": [
+      {
+        "route": "beamer",
+        "label": {
+          "de": "Beamer",
+          "en": "Projector"
+        },
+        "purpose": "Moderation im Raum: Durchschnitt der Sterne, Anzahl der Bewertungen und freigegebene Fragen des gewählten Vortrags, neueste oben, alle 15 Sekunden aktualisiert",
+        "bare": true,
+        "live_seconds": 15,
+        "reads": [
+          {
+            "entity": "vortraege",
+            "columns": [
+              "titel",
+              "referent_vorname",
+              "referent_nachname",
+              "raum",
+              "beginn",
+              "ende"
+            ],
+            "filter": {
+              "mode": "all",
+              "conditions": []
+            }
+          },
+          {
+            "entity": "feedback",
+            "columns": [
+              "vortrag",
+              "sterne",
+              "kommentar",
+              "oeffentlich"
+            ],
+            "filter": {
+              "mode": "all",
+              "conditions": []
+            }
+          }
+        ],
+        "contract": [
+          "Zeigt genau den Vortrag, den die Übersicht für den Beamer gewählt hat; ohne gewählten Vortrag den Hinweis „Kein Vortrag aktiv“.",
+          "Zeigt oben den Titel und den Referenten oder die Referentin des gewählten Vortrags.",
+          "Zeigt den Durchschnitt der Sterne und die Anzahl der Bewertungen aller Feedbacks zu diesem Vortrag; ohne Bewertungen „Noch keine Bewertungen“.",
+          "Listet nur Feedbacks dieses Vortrags mit gesetzter Freigabe „öffentlich“ und nicht leerem Kommentar, neueste oben.",
+          "Liest die Daten alle 15 Sekunden direkt aus der Plattform neu, ohne Werkzeug, auch wenn in der Kaffeepause viele Feedbacks gleichzeitig eingehen.",
+          "Zeigt keine Namen oder andere Angaben zu den Absendern, das Feedback bleibt anonym."
+        ],
+        "shows_marked": "",
+        "edits": [],
+        "compose": []
+      }
+    ],
+    "writes": [],
+    "wishes": []
+  }
+}

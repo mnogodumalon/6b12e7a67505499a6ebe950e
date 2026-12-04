@@ -1,0 +1,315 @@
+{
+  "appgroup_id": "6b12e7a67505499a6ebe950e",
+  "appgroup_name": "Dashboard (2 Apps)",
+  "apps": {
+    "vortraege": {
+      "app_id": "6b12e797c11101aad914c001",
+      "name": "Vorträge",
+      "main": false,
+      "controls": {
+        "titel": {
+          "kind": "textcontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b12e797c11101aad914c001/controls/titel",
+          "identifier": "titel",
+          "label": "Titel des Vortrags",
+          "type": "string",
+          "subtype": "text",
+          "fulltype": "string/text",
+          "description": "A string value not longer than 4000 characters (or `null`/`None`).",
+          "required": true,
+          "in_list": true,
+          "in_mobile_list": true,
+          "in_text": true,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null
+        },
+        "referent_vorname": {
+          "kind": "textcontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b12e797c11101aad914c001/controls/referent_vorname",
+          "identifier": "referent_vorname",
+          "label": "Vorname Referent oder Referentin",
+          "type": "string",
+          "subtype": "text",
+          "fulltype": "string/text",
+          "description": "A string value not longer than 4000 characters (or `null`/`None`).",
+          "required": true,
+          "in_list": true,
+          "in_mobile_list": true,
+          "in_text": true,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null
+        },
+        "referent_nachname": {
+          "kind": "textcontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b12e797c11101aad914c001/controls/referent_nachname",
+          "identifier": "referent_nachname",
+          "label": "Nachname Referent oder Referentin",
+          "type": "string",
+          "subtype": "text",
+          "fulltype": "string/text",
+          "description": "A string value not longer than 4000 characters (or `null`/`None`).",
+          "required": true,
+          "in_list": true,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null
+        },
+        "raum": {
+          "kind": "lookupradiocontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b12e797c11101aad914c001/controls/raum",
+          "identifier": "raum",
+          "label": "Raum",
+          "type": "lookup",
+          "subtype": "radio",
+          "fulltype": "lookup/radio",
+          "description": "One selected option of multiple available options (or `null`/`None`).\n\nThe available options are defined in the `lookup_data` attribute of this control.\n\nThe field value will be the key in this `lookup_data` attribute (or `null`/`None`).\n\nDisplayed as radio button fields in HTML pages.",
+          "required": true,
+          "in_list": true,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null,
+          "lookup_data": {
+            "raum_1": "Raum 1",
+            "raum_2": "Raum 2",
+            "raum_3": "Raum 3"
+          },
+          "lookup_items": {
+            "raum_1": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Raum 1",
+              "translations": null
+            },
+            "raum_2": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Raum 2",
+              "translations": null
+            },
+            "raum_3": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Raum 3",
+              "translations": null
+            }
+          }
+        },
+        "beginn": {
+          "kind": "datetimeminutecontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b12e797c11101aad914c001/controls/beginn",
+          "identifier": "beginn",
+          "label": "Beginn",
+          "type": "date",
+          "subtype": "datetimeminute",
+          "fulltype": "date/datetimeminute",
+          "description": "A specific moment in time consisting of year, month, day, hour and minute (or `null`/`None`)\n\nThe field value will be a string in the format `<YYYY>-<MM>-<DD>T<HH>:<MM>` (or `null`/`None`).\n\nFor example: `2000-02-29T11:30`.\n\nFor `POST`/`PUT`/`PATCH` requests the REST API uses a liberal parsing approach so that strings like `2026`, `February 29, 2000 12:34 MEST`, `letztes Jahr` etc. will be accepted as value datetime values. However this runs the risk of parsing ambiguous values incorrectly. To ensure reliable parsing it is best to use the canonical format specified above.",
+          "required": true,
+          "in_list": true,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null
+        },
+        "ende": {
+          "kind": "datetimeminutecontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b12e797c11101aad914c001/controls/ende",
+          "identifier": "ende",
+          "label": "Ende",
+          "type": "date",
+          "subtype": "datetimeminute",
+          "fulltype": "date/datetimeminute",
+          "description": "A specific moment in time consisting of year, month, day, hour and minute (or `null`/`None`)\n\nThe field value will be a string in the format `<YYYY>-<MM>-<DD>T<HH>:<MM>` (or `null`/`None`).\n\nFor example: `2000-02-29T11:30`.\n\nFor `POST`/`PUT`/`PATCH` requests the REST API uses a liberal parsing approach so that strings like `2026`, `February 29, 2000 12:34 MEST`, `letztes Jahr` etc. will be accepted as value datetime values. However this runs the risk of parsing ambiguous values incorrectly. To ensure reliable parsing it is best to use the canonical format specified above.",
+          "required": true,
+          "in_list": false,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": null,
+          "in_expert_search": true,
+          "translations": null
+        }
+      }
+    },
+    "feedback": {
+      "app_id": "6b12e7991ca5e30d3e5f245c",
+      "name": "Feedback",
+      "main": false,
+      "controls": {
+        "vortrag": {
+          "kind": "applookupselectcontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b12e7991ca5e30d3e5f245c/controls/vortrag",
+          "identifier": "vortrag",
+          "label": "Vortrag",
+          "type": "applookup",
+          "subtype": "select",
+          "fulltype": "applookup/select",
+          "description": "A reference to a LivingApp record from the target lookup app 'Vorträge' with the id `6b12e797c11101aad914c001` (or `null`/`None`).\n\nThe field value will be a valid record URL in the form `https://my.living-apps.de/rest/v1/apps/6b12e797c11101aad914c001/records/<record-id>` (or `null`/`None`).\n\nWhen writing, either pass a record URL through exactly as this API returned it, or send the portable relative form `/apps/6b12e797c11101aad914c001/records/<record-id>`. Other equivalent record-URL forms are accepted as well.\n\nDisplayed as single-select field in HTML pages.",
+          "required": true,
+          "in_list": true,
+          "in_mobile_list": true,
+          "in_text": true,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null,
+          "lookup_app": "https://my.living-apps.de/rest/v1/apps/6b12e797c11101aad914c001",
+          "on_delete": null
+        },
+        "sterne": {
+          "kind": "lookupradiocontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b12e7991ca5e30d3e5f245c/controls/sterne",
+          "identifier": "sterne",
+          "label": "Wie hat dir der Vortrag gefallen?",
+          "type": "lookup",
+          "subtype": "radio",
+          "fulltype": "lookup/radio",
+          "description": "One selected option of multiple available options (or `null`/`None`).\n\nThe available options are defined in the `lookup_data` attribute of this control.\n\nThe field value will be the key in this `lookup_data` attribute (or `null`/`None`).\n\nDisplayed as radio button fields in HTML pages.",
+          "required": true,
+          "in_list": true,
+          "in_mobile_list": true,
+          "in_text": true,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null,
+          "lookup_data": {
+            "stern_1": "1 Stern",
+            "stern_2": "2 Sterne",
+            "stern_3": "3 Sterne",
+            "stern_4": "4 Sterne",
+            "stern_5": "5 Sterne"
+          },
+          "lookup_items": {
+            "stern_1": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "1 Stern",
+              "translations": null
+            },
+            "stern_2": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "2 Sterne",
+              "translations": null
+            },
+            "stern_3": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "3 Sterne",
+              "translations": null
+            },
+            "stern_4": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "4 Sterne",
+              "translations": null
+            },
+            "stern_5": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "5 Sterne",
+              "translations": null
+            }
+          }
+        },
+        "laenge": {
+          "kind": "lookupradiocontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b12e7991ca5e30d3e5f245c/controls/laenge",
+          "identifier": "laenge",
+          "label": "Wie war die Länge des Vortrags?",
+          "type": "lookup",
+          "subtype": "radio",
+          "fulltype": "lookup/radio",
+          "description": "One selected option of multiple available options (or `null`/`None`).\n\nThe available options are defined in the `lookup_data` attribute of this control.\n\nThe field value will be the key in this `lookup_data` attribute (or `null`/`None`).\n\nDisplayed as radio button fields in HTML pages.",
+          "required": false,
+          "in_list": true,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null,
+          "lookup_data": {
+            "zu_kurz": "Zu kurz",
+            "genau_richtig": "Genau richtig",
+            "zu_lang": "Zu lang"
+          },
+          "lookup_items": {
+            "zu_kurz": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Zu kurz",
+              "translations": null
+            },
+            "genau_richtig": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Genau richtig",
+              "translations": null
+            },
+            "zu_lang": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Zu lang",
+              "translations": null
+            }
+          }
+        },
+        "kommentar": {
+          "kind": "textareacontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b12e7991ca5e30d3e5f245c/controls/kommentar",
+          "identifier": "kommentar",
+          "label": "Kommentar oder Frage an die Referentin oder den Referenten",
+          "type": "string",
+          "subtype": "textarea",
+          "fulltype": "string/textarea",
+          "description": "A string value that can contain multiple lines of text (or `null`/`None`).",
+          "required": false,
+          "in_list": true,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null
+        },
+        "oeffentlich": {
+          "kind": "boolcontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b12e7991ca5e30d3e5f245c/controls/oeffentlich",
+          "identifier": "oeffentlich",
+          "label": "Meine Frage darf öffentlich auf der Leinwand gezeigt werden",
+          "type": "bool",
+          "subtype": null,
+          "fulltype": "bool",
+          "description": "A boolean value, i.e. `true` or `false` (or `null`/`None`).",
+          "required": false,
+          "in_list": true,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null
+        }
+      }
+    }
+  },
+  "metadata": {
+    "apps_list": [
+      "Vorträge",
+      "Feedback"
+    ]
+  }
+}

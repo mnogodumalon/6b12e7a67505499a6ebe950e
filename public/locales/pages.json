@@ -1,0 +1,29 @@
+{
+  "pages": {
+    "en": {
+      "Alle Vorträge haben schon Bewertungen.": "All talks already have ratings.",
+      "Alle Vorträge sind durch — am besten bewertet: „{0}“.": "All talks are finished — top rated: \"{0}\".",
+      "Als Nächstes: „{0}“ von {1} um {2} Uhr.": "Up next: \"{0}\" by {1} at {2}.",
+      "Beamer": "Projector",
+      "Beamer-Seite öffnen": "Open projector page",
+      "Bewertung je Vortrag": "Rating per talk",
+      "Bewertungen": "Ratings",
+      "Ersten Vortrag anlegen": "Create first talk",
+      "Freigegebene Fragen — neueste oben": "Approved questions — newest first",
+      "Gerade laufen: {0} — {1} bisher.": "Currently running: {0} — {1} so far.",
+      "Lege den ersten Vortrag an, dann kann das Feedback losgehen.": "Create the first talk, then the feedback can begin.",
+      "Noch keine Bewertungen": "No ratings yet",
+      "Noch keine Vorträge. Lege den ersten Vortrag mit Raum und Zeit an — danach zeigst du den QR-Code auf der letzten Folie.": "No talks yet. Create the first talk with room and time — then show the QR code on the last slide.",
+      "Noch keine freigegebene Frage — sie erscheinen hier, sobald Teilnehmende sie freigeben.": "No approved questions yet — they will appear here once participants approve them.",
+      "Ohne Bewertung": "Unrated",
+      "QR-Code & Beamer": "QR code & projector",
+      "Vortrag": "Talk",
+      "Vortrag anlegen": "Create talk",
+      "Vortrag wählen": "Select talk",
+      "Vorträge ohne Bewertung": "Unrated talks",
+      "Öffentliche Fragen": "Public questions",
+      "Ø Sterne": "Avg. stars"
+    }
+  },
+  "v": 1
+}

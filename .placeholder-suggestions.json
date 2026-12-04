@@ -1,0 +1,13 @@
+{
+  "VortraegeDialog.tsx": {
+    "titel": "z. B. Zukunft der KI",
+    "referent_vorname": "z. B. Anna",
+    "referent_nachname": "z. B. Müller",
+    "beginn": "Wann beginnt der Vortrag?",
+    "ende": "Wann endet der Vortrag?"
+  },
+  "FeedbackDialog.tsx": {
+    "vortrag": "Welcher Vortrag?",
+    "kommentar": "Dein Kommentar oder deine Frage"
+  }
+}

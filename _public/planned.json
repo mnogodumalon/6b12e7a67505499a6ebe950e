@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "pages": [
+    {
+      "slug": "vortrag-bewerten",
+      "component": "designed/VortragBewerten",
+      "title": "Vortrag bewerten",
+      "endpoints": [
+        {
+          "entity": "vortraege",
+          "op": "list",
+          "fields": [
+            "titel",
+            "referent_vorname",
+            "referent_nachname",
+            "raum",
+            "beginn"
+          ]
+        },
+        {
+          "entity": "feedback",
+          "op": "create",
+          "fields": [
+            "vortrag",
+            "sterne",
+            "laenge",
+            "kommentar",
+            "oeffentlich"
+          ],
+          "typed": [
+            "sterne",
+            "laenge",
+            "kommentar",
+            "oeffentlich"
+          ]
+        }
+      ],
+      "link_param": {
+        "name": "vortrag",
+        "entity": "vortraege",
+        "label_field": "titel"
+      },
+      "door_per_record": true
+    }
+  ]
+}
